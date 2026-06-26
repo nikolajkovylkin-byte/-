@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PriceTracker — Мониторинг цен</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#0B0F1A;
+  --sidebar:#0F1421;
+  --card:#141B2D;
+  --border:#1E2840;
+  --accent:#38BDF8;
+  --accent2:#0EA5E9;
+  --green:#22C55E;
+  --red:#EF4444;
+  --yellow:#F59E0B;
+  --text:#E2EBF8;
+  --muted:#506080;
+  --sub:#8BA3C7;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);display:flex;min-height:100vh;font-size:14px;}
+a{color:inherit;text-decoration:none;}
+
+/* SIDEBAR */
+.sidebar{width:230px;background:var(--sidebar);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.sidebar-logo{padding:20px 20px;border-bottom:1px solid var(--border);}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:0.95rem;}
+.brand-icon{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:0.8rem;}
+.brand-sub{font-size:0.7rem;color:var(--muted);margin-top:2px;}
+.back-link{display:flex;align-items:center;gap:8px;margin:14px 12px 4px;padding:9px 14px;border:1px solid var(--border);border-radius:8px;font-size:0.78rem;color:var(--muted);transition:all .2s;}
+.back-link:hover{color:var(--text);border-color:var(--accent);}
+.nav-group{padding:8px 12px;}
+.nav-label{font-size:0.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:0 10px;margin-bottom:5px;}
+.nav-item{display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:7px;font-size:0.82rem;color:var(--sub);cursor:pointer;transition:all .2s;margin-bottom:1px;}
+.nav-item:hover{background:rgba(56,189,248,0.08);color:var(--text);}
+.nav-item.active{background:rgba(56,189,248,0.12);color:var(--accent);}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0;margin-left:auto;}
+.sidebar-footer{margin-top:auto;padding:14px 12px;border-top:1px solid var(--border);}
+.parser-status{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px;}
+.ps-label{font-size:0.7rem;color:var(--muted);margin-bottom:6px;}
+.ps-row{display:flex;align-items:center;justify-content:space-between;}
+.ps-name{font-size:0.8rem;font-weight:500;}
+.ps-badge{font-size:0.68rem;padding:2px 8px;border-radius:100px;}
+.ps-badge.ok{background:rgba(34,197,94,0.15);color:var(--green);}
+.ps-badge.wait{background:rgba(245,158,11,0.15);color:var(--yellow);}
+.ps-next{font-size:0.7rem;color:var(--muted);margin-top:4px;}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.topbar{background:var(--sidebar);border-bottom:1px solid var(--border);padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
+.topbar-title{font-weight:600;font-size:0.95rem;}
+.topbar-controls{display:flex;align-items:center;gap:10px;}
+.filter-select{background:var(--card);border:1px solid var(--border);color:var(--text);padding:7px 12px;border-radius:7px;font-size:0.78rem;font-family:'Inter',sans-serif;cursor:pointer;outline:none;}
+.filter-select:focus{border-color:var(--accent);}
+.run-btn{background:var(--accent2);color:#fff;border:none;padding:7px 16px;border-radius:7px;font-size:0.78rem;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.run-btn:hover{background:var(--accent);transform:translateY(-1px);}
+.run-btn .dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,0.7);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.content{padding:22px 24px;overflow-y:auto;flex:1;}
+
+/* KPI ROW */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:16px 18px;}
+.kpi-label{font-size:0.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px;}
+.kpi-val{font-size:1.6rem;font-weight:700;line-height:1;font-family:'JetBrains Mono',monospace;}
+.kpi-val.blue{color:var(--accent);}
+.kpi-val.green{color:var(--green);}
+.kpi-val.red{color:var(--red);}
+.kpi-val.yellow{color:var(--yellow);}
+.kpi-sub{font-size:0.72rem;color:var(--muted);margin-top:6px;}
+
+/* CHART AREA */
+.panel{background:var(--card);border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:20px;}
+.panel-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+.panel-title{font-size:0.85rem;font-weight:600;}
+.panel-tabs{display:flex;gap:4px;}
+.tab{padding:5px 12px;border-radius:6px;font-size:0.75rem;cursor:pointer;color:var(--muted);transition:all .2s;}
+.tab.active{background:rgba(56,189,248,0.15);color:var(--accent);}
+.panel-body{padding:18px;}
+
+/* PRICE CHART (CSS bars) */
+.price-chart{display:flex;flex-direction:column;gap:14px;}
+.chart-row{display:flex;align-items:center;gap:12px;}
+.chart-product{width:160px;font-size:0.78rem;color:var(--sub);flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chart-bars{flex:1;display:flex;flex-direction:column;gap:4px;}
+.bar-wrap{display:flex;align-items:center;gap:8px;}
+.bar-track{flex:1;height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.bar-fill{height:100%;border-radius:3px;transition:width .8s ease;}
+.bar-fill.us{background:var(--accent);}
+.bar-fill.comp1{background:var(--red);}
+.bar-fill.comp2{background:var(--yellow);}
+.bar-price{font-family:'JetBrains Mono',monospace;font-size:0.72rem;width:70px;flex-shrink:0;}
+.bar-source{font-size:0.65rem;color:var(--muted);width:55px;flex-shrink:0;}
+.chart-diff{font-family:'JetBrains Mono',monospace;font-size:0.75rem;width:54px;text-align:right;flex-shrink:0;}
+.chart-diff.win{color:var(--green);}
+.chart-diff.lose{color:var(--red);}
+
+/* LEGEND */
+.legend{display:flex;gap:16px;margin-bottom:16px;}
+.legend-item{display:flex;align-items:center;gap:6px;font-size:0.75rem;color:var(--sub);}
+.legend-dot{width:10px;height:10px;border-radius:2px;}
+
+/* TABLE */
+.table-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+th{font-size:0.7rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;padding:0 14px 10px;text-align:left;font-weight:500;white-space:nowrap;}
+td{padding:11px 14px;border-top:1px solid var(--border);font-size:0.82rem;vertical-align:middle;}
+tr:hover td{background:rgba(56,189,248,0.03);}
+.prod-name{font-weight:500;color:var(--text);}
+.prod-sku{font-size:0.7rem;color:var(--muted);font-family:'JetBrains Mono',monospace;}
+.price-our{font-family:'JetBrains Mono',monospace;font-weight:600;color:var(--accent);}
+.price-comp{font-family:'JetBrains Mono',monospace;font-size:0.8rem;}
+.diff-badge{display:inline-block;padding:2px 8px;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:0.72rem;font-weight:600;}
+.diff-badge.pos{background:rgba(34,197,94,0.15);color:var(--green);}
+.diff-badge.neg{background:rgba(239,68,68,0.12);color:var(--red);}
+.diff-badge.neu{background:rgba(245,158,11,0.12);color:var(--yellow);}
+.alert-icon{font-size:0.85rem;}
+.upd-time{font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--muted);}
+
+/* ALERT LIST */
+.alert-list{display:flex;flex-direction:column;gap:10px;}
+.alert-item{display:flex;align-items:flex-start;gap:12px;background:rgba(239,68,68,0.06);border:1px solid rgba(239,68,68,0.2);border-radius:8px;padding:12px 14px;}
+.alert-item.info{background:rgba(56,189,248,0.06);border-color:rgba(56,189,248,0.2);}
+.alert-item.warn{background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.2);}
+.alert-ico{font-size:1rem;flex-shrink:0;margin-top:1px;}
+.alert-title{font-size:0.82rem;font-weight:600;margin-bottom:2px;}
+.alert-desc{font-size:0.75rem;color:var(--muted);}
+.alert-time{font-size:0.68rem;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-left:auto;flex-shrink:0;}
+
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+
+@media(max-width:900px){
+  .sidebar{display:none;}
+  .kpi-row{grid-template-columns:repeat(2,1fr);}
+  .grid-2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="brand">
+      <div class="brand-icon">📈</div>
+      <div>
+        <div>PriceTracker</div>
+        <div class="brand-sub">v2.1.0 · Мониторинг цен</div>
+      </div>
+    </div>
+  </div>
+  <a href="../index.html" class="back-link">← Портфолио</a>
+  <div class="nav-group">
+    <div class="nav-label">Дашборд</div>
+    <div class="nav-item active">📊 Обзор <div class="nav-dot"></div></div>
+    <div class="nav-item">📦 Товары</div>
+    <div class="nav-item">🏪 Конкуренты</div>
+    <div class="nav-item">🔔 Оповещения <div class="nav-dot" style="background:var(--red);"></div></div>
+    <div class="nav-label" style="margin-top:14px;">Инструменты</div>
+    <div class="nav-item">▶ Запустить парсер</div>
+    <div class="nav-item">📥 Экспорт в Excel</div>
+    <div class="nav-item">⚙️ Настройки</div>
+  </div>
+  <div class="sidebar-footer">
+    <div class="parser-status">
+      <div class="ps-label">ПАРСЕРЫ</div>
+      <div class="ps-row"><span class="ps-name">Wildberries</span><span class="ps-badge ok">● OK</span></div>
+      <div class="ps-row" style="margin-top:5px;"><span class="ps-name">Ozon</span><span class="ps-badge ok">● OK</span></div>
+      <div class="ps-row" style="margin-top:5px;"><span class="ps-name">ВкусВилл</span><span class="ps-badge wait">○ пауза</span></div>
+      <div class="ps-next">Следующий запуск: 18:00</div>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <div class="topbar">
+    <div class="topbar-title">Обзор цен · <span style="color:var(--muted);font-weight:400;">обновлено 12:47</span></div>
+    <div class="topbar-controls">
+      <select class="filter-select">
+        <option>Все категории</option>
+        <option>Протеин</option>
+        <option>Аминокислоты</option>
+        <option>Витамины</option>
+      </select>
+      <select class="filter-select">
+        <option>Все конкуренты</option>
+        <option>Wildberries</option>
+        <option>Ozon</option>
+      </select>
+      <button class="run-btn"><span class="dot"></span> Запустить парсер</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+    <!-- KPI -->
+    <div class="kpi-row">
+      <div class="kpi">
+        <div class="kpi-label">Товаров отслеживается</div>
+        <div class="kpi-val blue">84</div>
+        <div class="kpi-sub">+6 за неделю</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Мы дешевле</div>
+        <div class="kpi-val green">47</div>
+        <div class="kpi-sub">56% товаров</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Конкурент дешевле</div>
+        <div class="kpi-val red">19</div>
+        <div class="kpi-sub">требуют внимания</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Активных алертов</div>
+        <div class="kpi-val yellow">5</div>
+        <div class="kpi-sub">порог срабатывания</div>
+      </div>
+    </div>
+
+    <!-- PRICE COMPARISON CHART -->
+    <div class="panel">
+      <div class="panel-header">
+        <div class="panel-title">Сравнение цен по топ-товарам</div>
+        <div class="panel-tabs">
+          <div class="tab active">Сегодня</div>
+          <div class="tab">Неделя</div>
+          <div class="tab">Месяц</div>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:var(--accent);"></div> Наш магазин</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--red);"></div> Wildberries</div>
+          <div class="legend-item"><div class="legend-dot" style="background:var(--yellow);"></div> Ozon</div>
+        </div>
+        <div class="price-chart">
+
+          <div class="chart-row">
+            <div class="chart-product">Whey Protein 1кг</div>
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar-source" style="color:var(--accent);">Наш</div><div class="bar-track"><div class="bar-fill us" style="width:78%"></div></div><div class="bar-price">2 490 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">WB</div><div class="bar-track"><div class="bar-fill comp1" style="width:90%"></div></div><div class="bar-price">2 890 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">Ozon</div><div class="bar-track"><div class="bar-fill comp2" style="width:84%"></div></div><div class="bar-price">2 690 ₽</div></div>
+            </div>
+            <div class="chart-diff win">−16%</div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-product">BCAA 2:1:1 300г</div>
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar-source" style="color:var(--accent);">Наш</div><div class="bar-track"><div class="bar-fill us" style="width:72%"></div></div><div class="bar-price">1 890 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">WB</div><div class="bar-track"><div class="bar-fill comp1" style="width:64%"></div></div><div class="bar-price">1 690 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">Ozon</div><div class="bar-track"><div class="bar-fill comp2" style="width:68%"></div></div><div class="bar-price">1 790 ₽</div></div>
+            </div>
+            <div class="chart-diff lose">+12%</div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-product">Creatine Mono 500г</div>
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar-source" style="color:var(--accent);">Наш</div><div class="bar-track"><div class="bar-fill us" style="width:55%"></div></div><div class="bar-price">1 350 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">WB</div><div class="bar-track"><div class="bar-fill comp1" style="width:62%"></div></div><div class="bar-price">1 540 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">Ozon</div><div class="bar-track"><div class="bar-fill comp2" style="width:58%"></div></div><div class="bar-price">1 440 ₽</div></div>
+            </div>
+            <div class="chart-diff win">−12%</div>
+          </div>
+
+          <div class="chart-row">
+            <div class="chart-product">Omega-3 120 капс.</div>
+            <div class="chart-bars">
+              <div class="bar-wrap"><div class="bar-source" style="color:var(--accent);">Наш</div><div class="bar-track"><div class="bar-fill us" style="width:46%"></div></div><div class="bar-price">990 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">WB</div><div class="bar-track"><div class="bar-fill comp1" style="width:41%"></div></div><div class="bar-price">890 ₽</div></div>
+              <div class="bar-wrap"><div class="bar-source">Ozon</div><div class="bar-track"><div class="bar-fill comp2" style="width:44%"></div></div><div class="bar-price">950 ₽</div></div>
+            </div>
+            <div class="chart-diff lose">+11%</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE + ALERTS -->
+    <div class="grid-2">
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Таблица цен</div>
+          <div style="font-size:0.75rem;color:var(--accent);cursor:pointer;">Скачать CSV</div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Товар</th>
+                <th>Наш</th>
+                <th>WB</th>
+                <th>Ozon</th>
+                <th>Δ</th>
+                <th>Обновлён</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="prod-name">Whey Protein 1кг</div><div class="prod-sku">SKU-0042</div></td>
+                <td class="price-our">2 490</td>
+                <td class="price-comp" style="color:var(--red);">2 890</td>
+                <td class="price-comp" style="color:var(--red);">2 690</td>
+                <td><span class="diff-badge pos">−16%</span></td>
+                <td class="upd-time">12:47</td>
+              </tr>
+              <tr>
+                <td><div class="prod-name">BCAA 2:1:1 300г</div><div class="prod-sku">SKU-0018</div></td>
+                <td class="price-our">1 890</td>
+                <td class="price-comp" style="color:var(--green);">1 690</td>
+                <td class="price-comp" style="color:var(--green);">1 790</td>
+                <td><span class="diff-badge neg">+12%</span></td>
+                <td class="upd-time">12:47</td>
+              </tr>
+              <tr>
+                <td><div class="prod-name">Creatine 500г</div><div class="prod-sku">SKU-0031</div></td>
+                <td class="price-our">1 350</td>
+                <td class="price-comp" style="color:var(--red);">1 540</td>
+                <td class="price-comp" style="color:var(--red);">1 440</td>
+                <td><span class="diff-badge pos">−12%</span></td>
+                <td class="upd-time">12:47</td>
+              </tr>
+              <tr>
+                <td><div class="prod-name">Omega-3 120 капс.</div><div class="prod-sku">SKU-0057</div></td>
+                <td class="price-our">990</td>
+                <td class="price-comp" style="color:var(--green);">890</td>
+                <td class="price-comp" style="color:var(--green);">950</td>
+                <td><span class="diff-badge neg">+11%</span></td>
+                <td class="upd-time">12:47</td>
+              </tr>
+              <tr>
+                <td><div class="prod-name">Витамин D3 2000</div><div class="prod-sku">SKU-0063</div></td>
+                <td class="price-our">450</td>
+                <td class="price-comp">450</td>
+                <td class="price-comp" style="color:var(--red);">490</td>
+                <td><span class="diff-badge neu">= 0%</span></td>
+                <td class="upd-time">12:47</td>
+              </tr>
+              <tr>
+                <td><div class="prod-name">L-Carnitine 500мл</div><div class="prod-sku">SKU-0079</div></td>
+                <td class="price-our">1 190</td>
+                <td class="price-comp" style="color:var(--green);">980</td>
+                <td class="price-comp">1 190</td>
+                <td><span class="diff-badge neg">+21%</span> <span class="alert-icon">⚠️</span></td>
+                <td class="upd-time">12:47</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">Активные оповещения</div>
+          <div style="font-size:0.75rem;color:var(--muted);">5 активных</div>
+        </div>
+        <div class="panel-body">
+          <div class="alert-list">
+            <div class="alert-item">
+              <div class="alert-ico">🔴</div>
+              <div style="flex:1;">
+                <div class="alert-title">L-Carnitine 500мл — Wildberries дешевле на 21%</div>
+                <div class="alert-desc">WB снизил цену до 980 ₽. Наша цена: 1 190 ₽. Рекомендуем скорректировать.</div>
+              </div>
+              <div class="alert-time">12:47</div>
+            </div>
+            <div class="alert-item">
+              <div class="alert-ico">🔴</div>
+              <div style="flex:1;">
+                <div class="alert-title">BCAA 2:1:1 — обе площадки дешевле нас</div>
+                <div class="alert-desc">WB: 1690 ₽, Ozon: 1790 ₽. Наша цена: 1890 ₽. Проверьте закупочную цену.</div>
+              </div>
+              <div class="alert-time">12:47</div>
+            </div>
+            <div class="alert-item warn">
+              <div class="alert-ico">⚠️</div>
+              <div style="flex:1;">
+                <div class="alert-title">Omega-3 — Wildberries ниже порога (−10%)</div>
+                <div class="alert-desc">Цена WB: 890 ₽ — сработал порог уведомления. Telegram-сообщение отправлено.</div>
+              </div>
+              <div class="alert-time">11:15</div>
+            </div>
+            <div class="alert-item info">
+              <div class="alert-ico">ℹ️</div>
+              <div style="flex:1;">
+                <div class="alert-title">Парсер Ozon — успешный запуск</div>
+                <div class="alert-desc">Собрано 84 позиции за 43 секунды. Следующий запуск в 18:00.</div>
+              </div>
+              <div class="alert-time">12:47</div>
+            </div>
+            <div class="alert-item info">
+              <div class="alert-ico">ℹ️</div>
+              <div style="flex:1;">
+                <div class="alert-title">Отчёт за неделю сформирован</div>
+                <div class="alert-desc">Excel-файл сохранён: reports/2024-12-09.xlsx. 84 товара, 3 источника.</div>
+              </div>
+              <div class="alert-time">09:00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

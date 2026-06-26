@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Николай — Веб-разработчик & Python-разработчик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__bracket">&lt;</span>NV<span class="logo__bracket">/<span class="logo__bracket">&lt;</span>AM<span class="logo__bracket">/&gt;</span>gt;</span>
+      </a>
+      <nav class="nav" id="nav">
+        <a href="#about" class="nav__link">Обо мне</a>
+        <a href="#skills" class="nav__link">Навыки</a>
+        <a href="#projects" class="nav__link">Проекты</a>
+        <a href="#contact" class="nav__link">Контакты</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <div class="hero__bg-grid"></div>
+    <div class="container hero__inner">
+      <div class="hero__label">Доступен для новых проектов</div>
+      <h1 class="hero__title">
+        Создаю сайты, которые <span class="hero__accent">продают</span>,<br />
+        и Telegram-боты, которые <span class="hero__accent">работают</span> за вас
+      </h1>
+      <p class="hero__sub">
+        Чистый код, понятные сроки, результат — не просто красивая картинка,
+        а инструмент, который решает вашу задачу.
+      </p>
+      <div class="hero__actions">
+        <a href="#contact" class="btn btn--primary">Обсудить проект</a>
+        <a href="#projects" class="btn btn--ghost">Смотреть работы</a>
+      </div>
+      <div class="hero__stats">
+        <div class="stat">
+          <span class="stat__num">8+</span>
+          <span class="stat__label">завершённых проектов</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">3+</span>
+          <span class="stat__label">года в разработке</span>
+        </div>
+        <div class="stat">
+          <span class="stat__num">100%</span>
+          <span class="stat__label">проектов сданы в срок</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero__scroll-hint">прокрутите вниз ↓</div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about section" id="about">
+    <div class="container about__inner">
+      <div class="about__text">
+        <p class="section__eyebrow">Обо мне</p>
+        <h2 class="section__title">Разработчик, который думает как предприниматель</h2>
+        <p class="about__desc">
+          Меня зовут Николай. Я специализируюсь на создании фронтенда сайтов и автоматизации
+          бизнес-процессов через Telegram-боты. Начинал с изучения Python, затем освоил
+          веб-разработку — и теперь могу закрыть полный цикл: от дизайна страницы до
+          написания серверной логики и деплоя бота.
+        </p>
+        <p class="about__desc">
+          Работаю без воды и лишних совещаний: фиксирую задачу, согласую сроки,
+          держу клиента в курсе на каждом этапе. Мне важно, чтобы то, что я сдаю,
+          работало — не только красиво выглядело.
+        </p>
+        <div class="about__tags">
+          <span class="tag">Frontend</span>
+          <span class="tag">Python / aiogram</span>
+          <span class="tag">REST API</span>
+          <span class="tag">Базы данных</span>
+          <span class="tag">Телеграм-боты</span>
+          <span class="tag">Автоматизация</span>
+        </div>
+      </div>
+      <div class="about__card">
+        <div class="about__avatar">НВ</div>
+        <div class="about__info-list">
+          <div class="about__info-item">
+            <span class="about__info-key">Местоположение</span>
+            <span class="about__info-val">Москва / Удалённо</span>
+          </div>
+          <div class="about__info-item">
+            <span class="about__info-key">Статус</span>
+            <span class="about__info-val status-open">● Открыт к заказам</span>
+          </div>
+          <div class="about__info-item">
+            <span class="about__info-key">Telegram</span>
+            <span class="about__info-val">@nikolay_webdev</span>
+          </div>
+          <div class="about__info-item">
+            <span class="about__info-key">GitHub</span>
+            <span class="about__info-val">github.com/nikolay-webdev</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SKILLS ===== -->
+  <section class="skills section" id="skills">
+    <div class="container">
+      <p class="section__eyebrow">Стек</p>
+      <h2 class="section__title">Технологии, с которыми я работаю</h2>
+      <div class="skills__grid">
+
+        <div class="skill-card reveal">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.5"/><path d="M8 8h8M8 12h5M8 16h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="skill-card__title">HTML5 / CSS3</h3>
+          <p class="skill-card__desc">Семантическая вёрстка, Flexbox, Grid, CSS-переменные, анимации, адаптивность — без Bootstrap и лишних зависимостей.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="skill-card__title">JavaScript (ES6+)</h3>
+          <p class="skill-card__desc">DOM, Fetch API, async/await, LocalStorage, работа с JSON. Без фреймворков — только чистый, читаемый JS.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          </div>
+          <h3 class="skill-card__title">Python</h3>
+          <p class="skill-card__desc">Основной язык для бэкенд-задач: парсинг, автоматизация, работа с файловой системой, написание скриптов и API-интеграций.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M22 12c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2s10 4.48 10 10z" stroke="currentColor" stroke-width="1.5"/><path d="M8 9l3 3-3 3M13 15h3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="skill-card__title">aiogram / asyncio</h3>
+          <p class="skill-card__desc">Разработка Telegram-ботов любой сложности: FSM, inline-клавиатуры, webhook-деплой, многопользовательская логика.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h3 class="skill-card__title">REST API & интеграции</h3>
+          <p class="skill-card__desc">Подключение сторонних сервисов: платёжные системы, CRM, Google Sheets, уведомления, внешние базы и OAuth.</p>
+        </div>
+
+        <div class="skill-card reveal">
+          <div class="skill-card__icon">
+            <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="6" rx="9" ry="3" stroke="currentColor" stroke-width="1.5"/><path d="M3 6v6c0 1.66 4.03 3 9 3s9-1.34 9-3V6M3 12v6c0 1.66 4.03 3 9 3s9-1.34 9-3v-6" stroke="currentColor" stroke-width="1.5"/></svg>
+          </div>
+          <h3 class="skill-card__title">SQLite / PostgreSQL</h3>
+          <p class="skill-card__desc">Проектирование схем БД, написание запросов, работа через SQLAlchemy и aiosqlite. Хранение данных надёжно и структурировано.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROJECTS ===== -->
+  <section class="projects section" id="projects">
+    <div class="container">
+      <p class="section__eyebrow">Портфолио</p>
+      <h2 class="section__title">Избранные проекты</h2>
+
+      <div class="projects__filters">
+        <button class="filter-btn active" data-filter="all">Все</button>
+        <button class="filter-btn" data-filter="web">Веб</button>
+        <button class="filter-btn" data-filter="bot">Telegram-боты</button>
+        <button class="filter-btn" data-filter="fullstack">Fullstack</button>
+      </div>
+
+      <div class="projects__grid" id="projectsGrid">
+
+        <!-- PROJECT 1 -->
+        <article class="project-card reveal" data-category="web">
+          <div class="project-card__header">
+            <div class="project-card__num">01</div>
+            <div class="project-card__tags">
+              <span class="ptag">HTML/CSS</span>
+              <span class="ptag">JavaScript</span>
+              <span class="ptag">LocalStorage</span>
+            </div>
+          </div>
+          <h3 class="project-card__title">TeaSpace — интернет-магазин авторского чая</h3>
+          <p class="project-card__desc">
+            Заказчик — небольная частная чайная лавка, которая хотела перейти от продаж
+            через Instagram к полноценному интернет-магазину. Задача: разработать
+            адаптивный лендинг-каталог с корзиной покупок, не используя CMS или сторонние
+            платёжные виджеты на первом этапе.
+          </p>
+          <div class="project-card__features">
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Каталог из 40+ позиций с фильтрацией по типу чая, стране происхождения и цене
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Корзина на чистом JS с сохранением в LocalStorage — данные не теряются при перезагрузке
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Форма оформления заказа с валидацией полей и отправкой данных на email через EmailJS
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Адаптивная сетка (CSS Grid), счётчик товаров в шапке, анимация добавления в корзину
+            </div>
+          </div>
+          <div class="project-card__footer">
+            <a href="project-tea/index.html" class="btn btn--sm btn--primary">Посмотреть проект</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 2 -->
+        <article class="project-card reveal" data-category="bot">
+          <div class="project-card__header">
+            <div class="project-card__num">02</div>
+            <div class="project-card__tags">
+              <span class="ptag">Python</span>
+              <span class="ptag">aiogram 3.x</span>
+              <span class="ptag">PostgreSQL</span>
+              <span class="ptag">FSM</span>
+            </div>
+          </div>
+          <h3 class="project-card__title">BookingBot — Telegram-бот записи к мастеру</h3>
+          <p class="project-card__desc">
+            Клиент — студия маникюра в Санкт-Петербурге. Администратор тратила по 3–4 часа
+            в день на переписку в мессенджерах и велась запись вручную в блокнот. Требовалась
+            полная автоматизация: запись клиентов, напоминания, управление расписанием
+            через отдельную панель мастера.
+          </p>
+          <div class="project-card__features">
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Многошаговый FSM-диалог: клиент выбирает услугу → мастера → свободный слот → подтверждает запись
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Панель мастера: просмотр расписания на неделю, блокировка слотов, перенос и отмена записи
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Автоматические напоминания за 24 часа и за 1 час до визита через APScheduler
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              База клиентов в PostgreSQL: история посещений, предпочтения, кастомные теги
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Webhook-деплой на VPS (Ubuntu + Nginx), uptime 99.9% за период 6 месяцев
+            </div>
+          </div>
+          <div class="project-card__footer">
+            <a href="project-bot-panel/index.html" class="btn btn--sm btn--primary">Посмотреть проект</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 3 -->
+        <article class="project-card reveal" data-category="bot">
+          <div class="project-card__header">
+            <div class="project-card__num">03</div>
+            <div class="project-card__tags">
+              <span class="ptag">Python</span>
+              <span class="ptag">aiogram</span>
+              <span class="ptag">aiohttp</span>
+              <span class="ptag">SQLite</span>
+            </div>
+          </div>
+          <h3 class="project-card__title">ShopBot — Telegram-бот приёма заказов для мерч-магазина</h3>
+          <p class="project-card__desc">
+            Владелец небольшого магазина аниме-мерча хотел принимать заказы напрямую в
+            Telegram без сайта, WooCommerce и технической головной боли. Бот полностью
+            заменил менеджера на этапе оформления заказа и сбора контактных данных,
+            освободив владельца для работы с поставщиками.
+          </p>
+          <div class="project-card__features">
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Каталог товаров с фото и описанием прямо в Telegram, разбитый по категориям через inline-кнопки
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Корзина внутри бота: добавление, удаление позиций, просмотр итоговой суммы
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Интеграция с ЮKassa: генерация ссылки на оплату и автоматическое подтверждение через вебхук
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Админ-панель прямо в Telegram: добавить/снять товар, выгрузить заказы в CSV, посмотреть статистику
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Уведомления клиенту о статусе заказа: принят → оплачен → отправлен → доставлен
+            </div>
+          </div>
+          <div class="project-card__footer">
+            <a href="project-shop-bot/index.html" class="btn btn--sm btn--primary">Посмотреть проект</a>
+          </div>
+        </article>
+
+        <!-- PROJECT 4 -->
+        <article class="project-card reveal" data-category="fullstack">
+          <div class="project-card__header">
+            <div class="project-card__num">04</div>
+            <div class="project-card__tags">
+              <span class="ptag">Python</span>
+              <span class="ptag">BeautifulSoup</span>
+              <span class="ptag">JavaScript</span>
+              <span class="ptag">SQLite</span>
+            </div>
+          </div>
+          <h3 class="project-card__title">PriceTracker — мониторинг цен конкурентов с веб-дашбордом</h3>
+          <p class="project-card__desc">
+            Внутренний инструмент для небольшого онлайн-ритейлера спортивного питания.
+            Задача: ежедневно собирать цены конкурентов с трёх маркетплейсов и предоставлять
+            удобный интерфейс для анализа динамики без необходимости заходить в каждый магазин вручную.
+          </p>
+          <div class="project-card__features">
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Асинхронный парсер на aiohttp + BeautifulSoup4 с ротацией User-Agent и задержками во избежание блокировок
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Хранение истории цен в SQLite: каждый товар — полная временна́я шкала изменений
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Веб-дашборд на чистом HTML/CSS/JS: таблица с фильтрацией, графики динамики цен через Chart.js
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Telegram-уведомление при падении цены конкурента ниже заданного порога
+            </div>
+            <div class="feature">
+              <span class="feature__dot"></span>
+              Запуск по расписанию через cron, экспорт отчёта в Excel с помощью openpyxl
+            </div>
+          </div>
+          <div class="project-card__footer">
+            <a href="project-tracker/index.html" class="btn btn--sm btn--primary">Посмотреть проект</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact section" id="contact">
+    <div class="container contact__inner">
+      <div class="contact__info">
+        <p class="section__eyebrow">Контакты</p>
+        <h2 class="section__title">Есть задача? Давайте обсудим</h2>
+        <p class="contact__desc">
+          Напишите в форме или выберите удобный способ связи. Отвечаю в течение нескольких часов.
+          Готов к проектной работе, разовым задачам и долгосрочному сотрудничеству.
+        </p>
+        <div class="contact__links">
+          <a href="https://t.me/alex_dev" target="_blank" class="contact-link">
+            <div class="contact-link__icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="contact-link__label">Telegram</div>
+              <div class="contact-link__val">@nikolay_webdev</div>
+            </div>
+          </a>
+          <a href="https://github.com/nikolay-webdev" target="_blank" class="contact-link">
+            <div class="contact-link__icon">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+            <div>
+              <div class="contact-link__label">GitHub</div>
+              <div class="contact-link__val">github.com/nikolay-webdev</div>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="name">Ваше имя</label>
+          <input type="text" id="name" name="name" class="form-input" placeholder="Иван Петров" autocomplete="name" />
+          <span class="form-error" id="nameError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="contact">Telegram или Email</label>
+          <input type="text" id="contact" name="contact" class="form-input" placeholder="@username или email@mail.ru" />
+          <span class="form-error" id="contactError"></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Сообщение</label>
+          <textarea id="message" name="message" class="form-input form-textarea" placeholder="Опишите вашу задачу: что нужно сделать, в какие сроки, какой бюджет…" rows="5"></textarea>
+          <span class="form-error" id="messageError"></span>
+        </div>
+        <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+          <span class="btn__text">Отправить сообщение</span>
+          <span class="btn__loader" hidden>Отправка…</span>
+        </button>
+        <div class="form-success" id="formSuccess" hidden>
+          ✓ Сообщение отправлено! Я свяжусь с вами в ближайшее время.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <a href="#hero" class="logo">
+        <span class="logo__bracket">&lt;</span>NV<span class="logo__bracket">/<span class="logo__bracket">&lt;</span>AM<span class="logo__bracket">/&gt;</span>gt;</span>
+      </a>
+      <p class="footer__copy">© 2024 Николай. Сделано с вниманием к деталям.</p>
+      <div class="footer__links">
+        <a href="https://t.me/alex_dev" target="_blank" class="footer__link">Telegram</a>
+        <a href="https://github.com/nikolay-webdev" target="_blank" class="footer__link">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
